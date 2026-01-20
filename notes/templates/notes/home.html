@@ -1,32 +1,89 @@
-{%  extends "base.html" %}
+{% extends "base.html" %}
 
 {% block title %}Home{% endblock %}
 
 {% block head %}
-<style type="text/tailwindcss">
-</style>
+    <style type="text/tailwindcss">
+    </style>
 {% endblock %}
 
 {% block content %}
 
-<div class="min-h-screen flex items-center justify-center relative">
-  <!-- Sidebar container (peek visible, expands on hover) -->
-  <div class="fixed left-0 top-0 h-full w-12 z-40 group overflow-visible">
-    <aside class="absolute left-0 top-0 w-80 h-full bg-white/30 backdrop-blur-md border-r border-white/20 rounded-r-lg shadow-lg transform -translate-x-[calc(100%-3rem)] group-hover:translate-x-0 transition-transform duration-300 ease-in-out">
-      <div class="p-6 flex flex-col items-center justify-start h-full text-center">
-        <h2 class="text-xl font-semibold mb-2">Panel</h2>
-        <p class="text-sm text-slate-700/80">Contenido principal del panel</p>
-      </div>
-    </aside>
-  </div>
+    <div class="min-h-screen flex items-center justify-center relative">
+        <!-- Sidebar container (peek visible, expands on hover) -->
+        <div class="fixed left-0 top-0 h-full w-12 z-40 group overflow-visible">
+            <aside class="absolute left-0 top-0 w-80 h-full bg-white/30 backdrop-blur-md border-r border-white/20 rounded-r-lg shadow-lg transform -translate-x-[calc(100%-3rem)] group-hover:translate-x-0 transition-transform duration-300 ease-in-out">
+                <div class="p-6 flex flex-col items-center justify-start h-full text-center">
+                    <h2 class="text-xl font-semibold mb-2">Panel</h2>
+                    <p class="text-sm text-slate-700/80">Contenido principal del panel</p>
+                </div>
+            </aside>
+        </div>
 
-  <!-- Main content centered -->
-  <main class="z-10 px-4">
-  {%  block main %}
-    <h1 class="text-3xl font-bold">Let's start!</h1>
-    <p class="mt-4">Start to create your new note.</p>
-  {% endblock %}
-  </main>
-</div>
+        <!-- Main content centered -->
+        <main class="z-10 px-4">
+            {% block main %}
+                <h1 class="text-3xl font-bold">Let's start!</h1>
+                <p class="mt-4">Start to create your new note or search in your knowledge.</p>
+
+                <div class="mt-6 flex flex-col gap-4 items-start w-full">
+                    <!-- Search form (GET) -->
+                    <form method="get" class="flex items-center gap-2 w-full mb-6">
+                        <input
+                                type="search"
+                                name="q"
+                                placeholder="Search knowledge..."
+                                value="{{ request.GET.q|default:'' }}"
+                                class="px-3 py-2 border rounded-md focus:ring w-full"
+                        />
+                        <button type="submit" class="px-3 py-2 bg-blue-600 text-white rounded-md">Search</button>
+                    </form>
+
+                    <!-- Quick add form (POST) -->
+                    <form method="post" enctype="multipart/form-data"
+                          class="flex flex-col gap-2 w-full bg-white/5 rounded-md">
+                        {% csrf_token %}
+                        <textarea id="quick-content" name="content" rows="2" placeholder="Quick content"
+                                  class="px-3 py-2 border rounded-md w-full"
+                        ></textarea>
+                        <input id="attachment" type="file" name="attachment" class="mt-1"/>
+                        <div class="flex gap-2 w-full">
+                            <button type="reset" class="flex-1 px-3 py-2 bg-gray-200 text-gray-800 rounded-md">Reset
+                            </button>
+                            <button type="submit" class="flex-1 px-3 py-2 bg-green-600 text-white rounded-md">Add
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <script defer>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        const textarea = document.getElementById('quick-content');
+                        const file = document.getElementById('attachment');
+                        const form = file.closest('form');
+
+                        function updateState() {
+                            file.disabled = textarea.value.trim().length > 0;
+                            textarea.disabled = file.files && file.files.length > 0;
+                        }
+
+                        textarea.addEventListener('input', updateState);
+                        file.addEventListener('change', updateState);
+
+                        if (form) {
+                            form.addEventListener('reset', function () {
+                                textarea.disabled = false;
+                                file.disabled = false;
+                                textarea.value = '';
+                                file.value = '';
+                            });
+                        }
+
+                        updateState();
+                    });
+                </script>
+            {% endblock %}
+        </main>
+    </div>
 
 {% endblock %}
