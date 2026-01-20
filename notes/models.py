@@ -68,13 +68,6 @@ class NoteChunkSection(models.Model):
         ]
 
 
-class NoteChunkEmbeddingStatus(models.TextChoices):
-    PENDING = 'PENDING', _('Pending')
-    IN_PROGRESS = 'IN_PROGRESS', _('In Progress')
-    FAILED = 'FAILED', _('Failed')
-    COMPLETED = 'COMPLETED', _('Completed')
-
-
 class NoteChunk(models.Model):
     """
     Chunk of a Note, to help with embeddings, RAG and search.
@@ -84,7 +77,6 @@ class NoteChunk(models.Model):
     section = models.ForeignKey(NoteChunkSection, on_delete=models.CASCADE, related_name='chunks', blank=True, null=True)
     order = models.IntegerField()
     content = models.TextField()
-    embedding_status = models.CharField(max_length=15, choices=NoteChunkEmbeddingStatus, default=NoteChunkEmbeddingStatus.PENDING)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

@@ -37,9 +37,13 @@ def note_cleanup_file_on_update(sender, instance, **kwargs):
 @receiver(post_delete, sender=NoteChunk)
 def note_chunk_cleanup_embedding_on_delete(sender, instance, **kwargs):
     note_chunk_id = instance.pk
-    transaction.on_commit(lambda: delete_note_chunk_embedding.enqueue(note_chunk_id))
+    transaction.on_commit(lambda: delete_note_chunk_embedding.enqueue(
+        note_chunk_id=str(note_chunk_id),
+    ))
 
 @receiver(post_save, sender=NoteChunk)
 def note_chunk_upsert_embedding_on_save(sender, instance, created, **kwargs):
     note_chunk_id = instance.pk
-    transaction.on_commit(lambda: create_note_chunk_embedding.enqueue(note_chunk_id))
+    transaction.on_commit(lambda: create_note_chunk_embedding.enqueue(
+        note_chunk_id=str(note_chunk_id),
+    ))
