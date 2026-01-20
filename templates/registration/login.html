@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block head %}
+<style type="text/tailwindcss">
+  input {
+    @apply border border-gray-300 rounded px-1 py-0.5 w-full;
+  }
+</style>
+{%  endblock %}
+
+{% block content %}
+<div
+    class="max-w-md mx-auto md:mt-20 mt-48 p-6 bg-white rounded-lg md:shadow-md"
+>
+{% if form.errors %}
+<p>Your username and password didn't match. Please try again.</p>
+{% endif %}
+
+<form method="post" action="{% url 'login' %}">
+{% csrf_token %}
+
+{{ form.username.label_tag }}
+{{ form.username }}
+
+{{ form.password.label_tag }}
+{{ form.password }}
+
+<input
+        type="submit"
+        value="login"
+        class="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+>
+<input type="hidden" name="next" value="{{ next }}">
+</form>
+
+{# Assumes you set up the password_reset view in your URLconf #}
+<p class="pt-4">
+    <a
+        href="{% url 'password_reset' %}"
+        class="text-blue-500 hover:underline"
+    >Lost password?</a>
+</p>
+</div>
+{% endblock %}
