@@ -9,11 +9,24 @@
 
 {% block content %}
 
-<h1
-    class="text-3xl font-bold"
->
-    Hello World!
-</h1>
-<p>Welcome to my first Django project!</p>
+<div class="min-h-screen flex items-center justify-center relative">
+  <!-- Sidebar container (peek visible, expands on hover) -->
+  <div class="fixed left-0 top-0 h-full w-12 z-40 group overflow-visible">
+    <aside class="absolute left-0 top-0 w-80 h-full bg-white/30 backdrop-blur-md border-r border-white/20 rounded-r-lg shadow-lg transform -translate-x-[calc(100%-3rem)] group-hover:translate-x-0 transition-transform duration-300 ease-in-out">
+      <div class="p-6 flex flex-col items-center justify-start h-full text-center">
+        <h2 class="text-xl font-semibold mb-2">Panel</h2>
+        <p class="text-sm text-slate-700/80">Contenido principal del panel</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main content centered -->
+  <main class="z-10 px-4">
+  {%  block main %}
+    <h1 class="text-3xl font-bold">Let's start!</h1>
+    <p class="mt-4">Start to create your new note.</p>
+  {% endblock %}
+  </main>
+</div>
 
 {% endblock %}
