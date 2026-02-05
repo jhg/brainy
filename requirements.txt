@@ -52,7 +52,7 @@ pathvalidate==3.3.1
 pdfminer.six==20260107
 pillow==12.1.0
 portalocker==3.2.0
-protobuf==6.33.4
+protobuf==6.33.5
 puremagic==1.30
 pycparser==2.23
 pydantic==2.12.5
